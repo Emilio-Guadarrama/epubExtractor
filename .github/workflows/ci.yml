@@ -55,7 +55,7 @@ jobs:
           xcodebuild \
             -project EpubReader.xcodeproj \
             -scheme EpubReader \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination 'platform=iOS Simulator,name=iPhone 15,OS=18.5' \
             CODE_SIGNING_ALLOWED=NO \
             build 2>&1 | tee build.log
 
