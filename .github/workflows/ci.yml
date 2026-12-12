@@ -1,0 +1,98 @@
+name: CI
+
+# This repository is developed on Windows, so this workflow is the only compiler and test runner.
+# Errors are turned into annotations (readable through the GitHub API without a token).
+
+on:
+  push:
+    branches: [master, "task/**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_ipa:
+        description: "Also build an unsigned .ipa for sideloading"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: swift test (EpubExtractor, ReadAloudCore)
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee swift-test.log
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen
+
+      - name: Build app for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project EpubReader.xcodeproj \
+            -scheme EpubReader \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build.log
+
+      - name: Annotate errors
+        if: always()
+        run: bash scripts/ci-annotate.sh swift-test.log build.log
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs
+          path: |
+            swift-test.log
+            build.log
+          if-no-files-found: ignore
+
+  ipa:
+    # Unsigned build for sideloading (the owner re-signs it with their own Apple ID). Manual only.
+    if: github.event_name == 'workflow_dispatch' && inputs.build_ipa
+    needs: macos
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned .ipa
+        run: |
+          set -o pipefail
+          brew install xcodegen
+          xcodegen
+          xcodebuild \
+            -project EpubReader.xcodeproj \
+            -scheme EpubReader \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee ipa-build.log
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/EpubReader.app Payload/
+          zip -qr EpubReader-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EpubReader-unsigned-ipa
+          path: EpubReader-unsigned.ipa

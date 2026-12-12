@@ -9,6 +9,8 @@
 
 ## Commands
 
+**There is no local macOS.** The full suite runs in GitHub Actions (`.github/workflows/ci.yml`, see `docs/planning/ci.md`). A task is verified only when the CI run for the PR's head commit is green; cite the run. The commands below are what CI executes.
+
 Full suite (macOS, run once at the end of a task):
 
 ```sh

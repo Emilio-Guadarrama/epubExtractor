@@ -23,6 +23,8 @@ Read first: your issue, `docs/planning/workflow.md`, `docs/planning/review-confi
 
 ## Build and test
 
+There is no local macOS. CI (`.github/workflows/ci.yml`) is the compiler: push your branch, read the annotations (`docs/planning/ci.md`), fix, push again. Do not report anything as verified unless the CI run for your head commit is green. These are the commands CI runs:
+
 ```sh
 swift test
 xcodegen && xcodebuild -project EpubReader.xcodeproj -scheme EpubReader -destination 'platform=iOS Simulator,name=iPhone 15' build

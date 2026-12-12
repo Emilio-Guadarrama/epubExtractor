@@ -4,7 +4,7 @@ Order is priority. Each item becomes an issue from `task-template.md` when it is
 
 | ID | Title | Effort | Depends on | Status |
 |---|---|---|---|---|
-| T-00 | Make Phases 0 to 2b build and pass on macOS (no behavior change) | medium | D-01 | todo |
+| T-00 | Make Phases 0 to 2b build and pass on macOS (no behavior change). Spec: `tasks/T-00-build-and-verify.md` | medium | D-01 | ready (blocked by D-01) |
 | T-01 | Design tokens, generated covers, library redesign (grid, list by author, filters, search, sort, Continue shelf) | medium | T-00, D-06 | todo |
 | T-02 | Reader chrome (tap to toggle, floating controls, `⋯` menu), themes, typography and settings sheet | high | T-01 | todo |
 | T-03 | Book-wide progress % and scrubber ("Section n of N", %) | medium | T-02 | todo |

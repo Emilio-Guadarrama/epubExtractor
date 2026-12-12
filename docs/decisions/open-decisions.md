@@ -4,7 +4,8 @@
 
 | ID | Decision | Status | Blocks | Default if unanswered |
 |---|---|---|---|---|
-| D-01 | Where does iOS get built and tested: a Mac the owner or Codex can use, or macOS CI (e.g. GitHub Actions `macos-latest`)? | **open** | T-00 and everything on iOS | Nothing iOS-side proceeds; Android spike (T-07) can start in parallel |
+| D-01 | Where iOS is built and tested: owner has no Mac, so GitHub Actions `macos-15` is the compiler and test runner (`docs/planning/ci.md`). Owner must enable Actions on the fork | **decided** (owner has no Mac); enabling Actions pending | | |
+| D-13 | How the owner runs the app on the iPhone 15 (Read-Aloud audio, Lock Screen cannot be tested in CI): sideload the CI-built unsigned .ipa with their own Apple ID (free, 7-day), paid Apple Developer + TestFlight, or a rented cloud Mac | **open** | T-00 smoke test, every UI task | Sideload |
 | D-02 | Paid Apple Developer Program account (installs beyond 7 days, TestFlight, Sign in with Apple) | **open** | T-06 on device, any distribution | Free signing, 7-day installs |
 | D-03 | Firebase project, owner of the console, plan (Spark free vs Blaze). Config files stay out of git | **open** | T-06, T-10 | Spark |
 | D-04 | Shared backend for sync: Firebase (Firestore + Auth) instead of CloudKit; SwiftData stays local | **decided** (owner) | | |
