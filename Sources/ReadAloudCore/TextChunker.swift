@@ -115,7 +115,7 @@ public enum TextChunker {
 
     /// First offset at or after `location` that is not whitespace, or `text.length` if none.
     public static func skipWhitespace(from location: Int, in text: NSString) -> Int {
-        var index = max(location, 0)
+        var index = min(max(location, 0), text.length)
         while index < text.length,
               let scalar = Unicode.Scalar(text.character(at: index)),
               CharacterSet.whitespacesAndNewlines.contains(scalar) {
