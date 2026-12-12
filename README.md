@@ -3,8 +3,8 @@
 An EPUB/PDF reader with Read-Aloud for iPhone and iPad, built on a Swift package that unzips and parses EPUB 2 and EPUB 3 files.
 Forked from [f-meloni/EpubExtractor](https://github.com/f-meloni/EpubExtractor) and being rebuilt as a full reader app. An Android app for tablets is planned.
 
-> **Status: work in progress, not yet built or tested.** Phases 0 to 2b were written without access to a Swift toolchain.
-> Run `swift test` and build the app on a Mac before relying on any of it. Plan and decisions: [PLAN.md](PLAN.md).
+> **Status: work in progress.** Phases 0 to 2b pass Swift package tests and an iOS Simulator build in macOS CI. The iPhone smoke test is pending.
+> See [PLAN.md](PLAN.md) for the plan and decisions.
 
 ## Features
 
