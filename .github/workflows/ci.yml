@@ -47,6 +47,11 @@ jobs:
       - name: Build app for iOS Simulator
         run: |
           set -o pipefail
+          if ! xcrun simctl list devices available | grep 'iPhone 15 (' > /dev/null; then
+            xcrun simctl create 'iPhone 15' \
+              'com.apple.CoreSimulator.SimDeviceType.iPhone-15' \
+              'com.apple.CoreSimulator.SimRuntime.iOS-18-5'
+          fi
           xcodebuild \
             -project EpubReader.xcodeproj \
             -scheme EpubReader \
